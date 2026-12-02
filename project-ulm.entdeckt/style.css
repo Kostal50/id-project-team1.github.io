@@ -1,0 +1,725 @@
+/* Zentrale Farben und Grundschrift; die Variablen halten das Erscheinungsbild konsistent. */
+:root {
+  color-scheme: light;
+  --paper: #f3f0e7;
+  --paper-deep: #e8e4d9;
+  --forest: #104b41;
+  --forest-dark: #0c4038;
+  --ink: #102f2d;
+  --muted: #667570;
+  --lime: #d7f45b;
+  --red: #B74A4D;
+  --line: rgba(16, 47, 45, 0.14);
+  --page-gutter: max(22px, calc((100vw - 1090px) / 2));
+  font-family: Aptos, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* Padding und Rahmen werden in die angegebene Breite eingerechnet. */
+* {
+  box-sizing: border-box;
+}
+
+/* Sanftes Scrollen bei Sprunglinks; wird bei reduzierter Bewegung weiter unten deaktiviert. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Grundlegende Schrift- und Farbeingaben für den gesamten Seiteninhalt. */
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* Links übernehmen zunächst die Textfarbe ihres jeweiligen Bereichs. */
+a {
+  color: inherit;
+}
+
+/* Kopfzeile ordnet Logo und Navigation nebeneinander an. */
+.site-header {
+  min-height: 72px;
+  padding: 14px var(--page-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: var(--paper);
+}
+
+/* Logo und Unterzeile werden als kompakter Textblock dargestellt. */
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.055em;
+}
+
+.brand-dot {
+  color: var(--red);
+}
+
+.brand-caption {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.025em;
+}
+
+/* Navigation bleibt flexibel und passt den Abstand an die Bildschirmbreite an. */
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3.2vw, 48px);
+}
+
+.main-nav a,
+.back-to-top {
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.main-nav a:hover,
+.back-to-top:hover {
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Hero ist das große Einstiegsfeld; Grid teilt Text und Bildplatzhalter in zwei Spalten. */
+.hero {
+  min-height: 670px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 40px);
+  overflow: hidden;
+  padding: 76px var(--page-gutter) 72px;
+  background: var(--forest);
+  color: var(--paper);
+}
+
+.hero-copy {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* Kleine, stark gesetzte Abschnittsüberschriften, sogenannte Eyebrows. */
+.eyebrow {
+  margin: 0 0 24px;
+  color: var(--lime);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  margin-right: 12px;
+  border-radius: 50%;
+  background: var(--red);
+  vertical-align: 1px;
+}
+
+/* Große Einstiegsüberschrift; clamp() begrenzt die Schriftgröße für verschiedene Displays. */
+.hero h1 {
+  margin: 0;
+  font-size: clamp(68px, 8.5vw, 110px);
+  font-weight: 450;
+  letter-spacing: -0.075em;
+  line-height: 0.91;
+}
+
+/* Hervorgehobene Wörter erhalten eine kontrastierende Serifenschrift. */
+h1 em,
+h2 em {
+  color: var(--lime);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.065em;
+}
+
+/* Beschreibungstext unter der Hauptüberschrift. */
+.hero-description {
+  max-width: 550px;
+  margin: 30px 0 0;
+  color: rgba(243, 240, 231, 0.88);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* Gemeinsame Gestaltung für Textlinks. */
+.text-link {
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+}
+
+/* Bildbereich und dekorative Platzhalterformen im Hero. */
+.hero-aside {
+  width: clamp(380px, 39vw, 425px);
+  height: clamp(250px, 26vw, 280px);
+  justify-self: end;
+}
+
+.hero-art {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.hero-image-placeholder {
+  width: 52%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px dashed rgba(243, 240, 231, 0.5);
+  background: rgba(243, 240, 231, 0.06);
+  color: rgba(243, 240, 231, 0.7);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-art-square {
+  position: absolute;
+  aspect-ratio: 1;
+  border: 1px solid rgba(243, 240, 231, 0.4);
+  background: rgba(243, 240, 231, 0.12);
+}
+
+.hero-art-square-medium {
+  width: 23%;
+  top: 0;
+  left: 54%;
+}
+
+.hero-art-square-small {
+  width: 17%;
+  top: 28%;
+  left: 79%;
+  border-color: rgba(215, 244, 91, 0.5);
+  background: rgba(215, 244, 91, 0.24);
+}
+
+/* Einheitliche Abstände und Überschriften für Inhaltsabschnitte. */
+.section-pad {
+  padding: clamp(76px, 9vw, 126px) var(--page-gutter);
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 56px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 16px;
+}
+
+.eyebrow-red {
+  color: var(--red);
+}
+
+/* Beide Überschriften nutzen dieselbe Schriftfamilie, Stärke und Laufweite. */
+.section-heading h2,
+.more-section h2 {
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: clamp(46px, 6.5vw, 82px);
+  line-height: 0.98;
+}
+
+.section-heading h2 em {
+  color: var(--lime);
+}
+
+.section-intro {
+  max-width: 340px;
+  margin: 0 0 6px;
+  color: rgba(243, 240, 231, 0.75);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Farbvariante für den Kompassbereich und seine Überschrift. */
+.compass-section {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.compass-heading h2 {
+  font-size: clamp(34px, 4.2vw, 56px);
+}
+
+.compass-heading .section-intro {
+  color: var(--muted);
+}
+
+/* Grid platziert die vier auswählbaren Richtungen um das Zifferblatt. */
+.compass {
+  width: min(100%, 860px);
+  min-height: 430px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-areas:
+    ". top ."
+    "left dial right"
+    ". bottom .";
+  grid-template-columns: 1fr minmax(230px, 360px) 1fr;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  gap: 20px 34px;
+  padding: 28px 20px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+}
+
+/* Grundstil für die Beschriftungen rund um den Kompass. */
+.compass-label,
+.compass-labels {
+  color: #485955;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.025em;
+}
+
+.compass-label {
+  margin: 0;
+  text-align: center;
+}
+
+/* Schaltflächen bleiben optisch schlicht, sind aber weiterhin anklickbar und per Tastatur bedienbar. */
+.compass button {
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.compass > button.compass-label {
+  color: #485955;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.025em;
+  line-height: 1.65;
+}
+
+.compass button:hover,
+.compass button:focus-visible {
+  background: rgba(16, 75, 65, 0.08);
+  color: var(--forest);
+}
+
+.compass button:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 3px;
+}
+
+/* Grid-Bereiche positionieren die Beschriftungen an den vier Seiten des Zifferblatts. */
+.compass-label-top {
+  grid-area: top;
+}
+
+.compass-label-bottom {
+  grid-area: bottom;
+}
+
+.compass-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.compass-labels-left {
+  grid-area: left;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.compass-labels-right {
+  grid-area: right;
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* Das Zifferblatt wird mit Kreisen, Markierungen und einer drehbaren Nadel aufgebaut. */
+.compass-dial {
+  width: min(100%, 330px);
+  aspect-ratio: 1;
+  position: relative;
+  grid-area: dial;
+  justify-self: center;
+  border: 1px solid rgba(16, 75, 65, 0.45);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 38%, rgba(16, 75, 65, 0.08) 38.3% 38.7%, transparent 39%),
+    radial-gradient(circle, transparent 0 69%, rgba(16, 75, 65, 0.16) 69.3% 69.7%, transparent 70%);
+}
+
+.compass-dial::before,
+.compass-dial::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(16, 47, 45, 0.15);
+  border-radius: 50%;
+}
+
+.compass-dial::after {
+  inset: 25%;
+  border-color: rgba(16, 47, 45, 0.12);
+}
+
+/* Vier Striche markieren die Himmelsrichtungen; transform dreht sie um den Mittelpunkt. */
+.dial-tick {
+  width: 1px;
+  height: 12px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  background: var(--forest);
+  transform-origin: 50% 165px;
+}
+
+.dial-tick-top {
+  transform: translateX(-50%);
+}
+
+.dial-tick-right {
+  transform: rotate(90deg) translateX(-50%);
+}
+
+.dial-tick-bottom {
+  transform: rotate(180deg) translateX(-50%);
+}
+
+.dial-tick-left {
+  transform: rotate(270deg) translateX(-50%);
+}
+
+/* Die Nadel wird aus CSS-Dreiecken gebildet und über --needle-angle animiert. */
+.dial-needle {
+  width: 0;
+  height: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-right: 12px solid transparent;
+  border-bottom: 112px solid var(--forest);
+  border-left: 12px solid transparent;
+  transform: translate(-50%, -100%) rotate(var(--needle-angle, 0deg));
+  transform-origin: 50% 100%;
+  transition: transform 850ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.dial-needle::after {
+  content: "";
+  width: 0;
+  height: 0;
+  position: absolute;
+  top: 108px;
+  left: -12px;
+  border-top: 112px solid var(--red);
+  border-right: 12px solid transparent;
+  border-left: 12px solid transparent;
+}
+
+/* Mittelpunkt liegt über der Nadel und kaschiert ihre Verbindungsstelle. */
+.dial-center {
+  width: 14px;
+  height: 14px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  background: var(--red);
+  transform: translate(-50%, -50%);
+}
+
+/* Kurzer Hinweistext unterhalb des interaktiven Kompasses. */
+.compass-hint {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Abschluss-CTA mit Link zur externen Website. */
+.more-section {
+  min-height: 208px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 48px var(--page-gutter);
+  background: var(--forest-dark);
+  color: var(--paper);
+}
+
+.more-section .eyebrow {
+  margin-bottom: 14px;
+}
+
+.more-section h2 {
+  margin: 0;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.1;
+}
+
+.external-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--lime);
+}
+
+/* Fußzeile verteilt Logo, Slogan und Zurück-Link auf einer Zeile. */
+.site-footer {
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  padding: 20px var(--page-gutter);
+  background: var(--paper-deep);
+}
+
+.site-footer > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.back-to-top {
+  white-space: nowrap;
+}
+
+/* Versteckt Zusatztext nur visuell, lässt ihn aber für Screenreader verfügbar. */
+.visually-hidden {
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+/* Auf mittleren Bildschirmen wird die Kompassanordnung kompakter. */
+@media (max-width: 850px) {
+  .compass {
+    grid-template-columns: minmax(110px, 1fr) minmax(220px, 300px) minmax(110px, 1fr);
+    gap: 18px;
+  }
+
+  .dial-tick {
+    transform-origin: 50% 150px;
+  }
+
+  .dial-needle {
+    border-bottom-width: 95px;
+  }
+
+  .dial-needle::after {
+    top: 91px;
+    border-top-width: 95px;
+  }
+}
+
+/* Unterhalb dieser Breite stehen Hero-Text und Bildbereich untereinander. */
+@media (max-width: 1150px) {
+  .hero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .hero-aside {
+    justify-self: start;
+    margin-left: clamp(0px, 10vw, 100px);
+  }
+}
+
+/* Smartphone-Layout: Navigation, Kompass und Abschlussbereich werden neu angeordnet. */
+@media (max-width: 600px) {
+  .site-header {
+    align-items: flex-start;
+    gap: 18px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .main-nav {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px 16px;
+  }
+
+  .main-nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 82px;
+    padding-bottom: 70px;
+  }
+
+  .hero h1 {
+    font-size: clamp(62px, 13.5vw, 82px);
+  }
+
+  .hero-description {
+    max-width: 440px;
+    font-size: 16px;
+  }
+
+  .hero-aside {
+    width: min(80vw, 425px);
+    height: min(60vw, 280px);
+    justify-self: center;
+    margin-left: 0;
+  }
+
+  .hero-art {
+    width: 100%;
+    height: 100%;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 22px;
+    margin-bottom: 38px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(48px, 12vw, 68px);
+  }
+
+  .compass-heading h2 {
+    font-size: clamp(36px, 9vw, 48px);
+  }
+
+  .section-intro {
+    max-width: 420px;
+  }
+
+  .compass {
+    min-height: auto;
+    grid-template-areas:
+      "top top"
+      "dial dial"
+      "left right"
+      "bottom bottom";
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto auto;
+    gap: 22px 12px;
+    padding: 24px 14px;
+  }
+
+  .compass-dial {
+    width: min(74vw, 290px);
+  }
+
+  .compass-labels {
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .dial-tick {
+    transform-origin: 50% calc(min(74vw, 290px) / 2);
+  }
+
+  .dial-tick-right {
+    transform: rotate(90deg) translateX(-50%);
+  }
+
+  .dial-tick-bottom {
+    transform: rotate(180deg) translateX(-50%);
+  }
+
+  .dial-tick-left {
+    transform: rotate(270deg) translateX(-50%);
+  }
+
+  .dial-needle {
+    border-bottom-width: 82px;
+  }
+
+  .dial-needle::after {
+    top: 78px;
+    border-top-width: 82px;
+  }
+
+  .more-section {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .site-footer {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+  }
+
+  .site-footer > p {
+    order: 1;
+    width: 100%;
+    text-align: left;
+  }
+}
+
+/* Respektiert die Betriebssystem-Einstellung für reduzierte Bewegung. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
