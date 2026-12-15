@@ -724,6 +724,28 @@ h2 em {
   }
 }
 
+
+
+
+
+
+/* =========================================================
+  Discovery CSS
+   ========================================================= */
+
+.discovery-content{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1rem 2rem 1rem 2rem;
+    width: min(em, 100%);
+    padding: min(2rem, 15%);
+    border-radius: 1rem;
+    background-color: var(--paper-deep);
+}
+
+
 /* =========================================================
    NEWSLETTER UND ARTIKEL
    Verwendet die Farben und Schriftgrößen aus der Homepage.
