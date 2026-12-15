@@ -1,116 +1,111 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Newsletter – ULM.ENTDECKT</title>
+  <head>
+    <!-- Zeichensatz, mobile Skalierung und Beschreibung für Browser/Suchmaschinen. -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Entdecke neue Interessen, probiere Neues aus und finde deinen Platz in der Stadtbibliothek Ulm."
+    >
+    <title>ULM.ENTDECKT – Stadtbibliothek Ulm</title>
+    <!-- CSS gestaltet die Seite; das Skript wird erst nach dem Einlesen des HTML ausgeführt. -->
     <link rel="stylesheet" href="style.css">
-</head>
+    <script src="script.js" defer></script>
+  </head>
+  <body id="top">
+    <!-- Kopfbereich: Logo und Navigation zu den Abschnitten der Startseite. -->
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="ULM.ENTDECKT – zum Seitenanfang">
+        <span class="brand-name"><img src="bilder/Logo Glaspyramide.png" style="width:20px; height:20px;">ULM<span class="brand-dot">.</span>ENTDECKT</span>
+        <span class="brand-caption">Stadtbibliothek Ulm</span>
+      </a>
+      <nav class="main-nav" aria-label="Hauptnavigation">
+        <a href="#Discoveries">Discoveries</a>
+        <a href="#Möglichkeiten">Möglichkeiten</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
 
-<body>
-
-<header class="site-header">
-    <a class="brand" href="homepage.html">
-        <strong>ULM.ENTDECKT</strong>
-        <span>Stadtbibliothek Ulm</span>
-    </a>
-
-    <nav>
-        <a href="homepage.html">Entdecken</a>
-        <a href="Möglichkeiten.html">Möglichkeiten</a>
-        <a href="faq.html">FAQ</a>
-    </nav>
-</header>
-
-<main>
-
-    <section class="newsletter-hero">
+    <!-- Hauptinhalt der Seite. -->
+    <main>
+      <!-- Einstiegsbereich mit Hauptüberschrift und vorbereitetem Bildplatzhalter. -->
+      <section class="hero" id="entdecken" aria-labelledby="hero-title">
         <div class="hero-copy">
-            <p class="eyebrow">→ BIBLIOTHEKS-NEWSLETTER</p>
-            <h1>Newsletter</h1>
-            <p>
-                Neuigkeiten, Angebote und spannende Einblicke
-                aus der Stadtbibliothek Ulm.
-            </p>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Dein nächstes Kapitel beginnt hier</p>
+          <h1 id="hero-title">
+            Was möchtest<br>
+            du <em>heute</em><br>
+            <em>entdecken?</em>
+          </h1>
+          <p class="hero-description">
+            Eine Idee, ein neuer Skill oder einfach ein guter Ort zum Bleiben –
+            in der Stadtbibliothek Ulm wartet mehr auf dich, als du denkst.
+          </p>
+        </div>
+        <aside class="hero-aside" aria-label="Bildplatzhalter und Motto">
+          <div class="hero-art">
+        <img src="bilder/Piktogramm Glaspyramide.png" style="width:450px; height:400x;">
+        </aside>
+      </section>
+
+      <!-- Interaktiver Kompass: Die data-angle-Werte geben die Zielrichtung in Grad an. -->
+      <section class="compass-section section-pad" id="kompass" aria-labelledby="compass-title">
+        <div class="section-heading compass-heading">
+          <div>
+            <p class="eyebrow eyebrow-red">Dein Kompass</p>
+            <h2 id="compass-title">Wohin geht’s als Nächstes?</h2>
+          </div>
+          <p class="section-intro">
+            Dreh den Kompass und lass dich zu deiner nächsten Entdeckung bringen!
+          </p>
         </div>
 
-        <div class="hero-shapes">
-            <span class="shape shape-one"></span>
-            <span class="shape shape-two"></span>
-            <span class="shape shape-three"></span>
+        <div class="compass" data-angle="0">
+          <button class="compass-label compass-label-top" type="button" data-angle="0">MÖGLICHKEITEN</button>
+          <div class="compass-labels compass-labels-left" aria-label="Linke Platzhalter">
+            <button type="button" data-angle="270">MAP</button>
+          </div>
+          <div class="compass-dial" aria-hidden="true">
+            <span class="dial-tick dial-tick-top"></span>
+            <span class="dial-tick dial-tick-right"></span>
+            <span class="dial-tick dial-tick-bottom"></span>
+            <span class="dial-tick dial-tick-left"></span>
+            <span class="dial-needle"></span>
+            <span class="dial-center"></span>
+          </div>
+          <div class="compass-labels compass-labels-right" aria-label="Rechte Platzhalter">
+            <button type="button" data-angle="90">QUESTS</button>
+          </div>
+          <button class="compass-label compass-label-bottom" type="button" data-angle="180">NEWSLETTER</button>
         </div>
-    </section>
+        <p class="compass-hint">Wähle dein nächstes Ziel, um den Kompass auszurichten.</p>
+      </section>
 
-    <section class="newsletter-content">
-
-        <h2>Aktuelle Ausgabe</h2>
-
-        <a class="featured-issue" href="artikel-03.html">
-            <div class="image-placeholder featured-image">
-                Eigenes Foto: Bibliothek
-            </div>
-
-            <div class="featured-copy">
-                <span class="issue-label">AUSGABE 03</span>
-                <h3>Neue Räume zum Entdecken</h3>
-                <p>
-                    Lerne unsere neuen Angebote, Veranstaltungen
-                    und Medientipps kennen.
-                </p>
-                <span class="card-arrow">→</span>
-            </div>
-        </a>
-
-        <h2 class="more-heading">Weitere Ausgaben</h2>
-
-        <div class="issue-grid">
-
-            <a class="issue-card" href="artikel-02.html">
-                <div class="image-placeholder">
-                    Eigenes Foto: Bücher
-                </div>
-                <div class="issue-card-copy">
-                    <span class="issue-label">AUSGABE 02</span>
-                    <h3>Lesetipps für den Winter</h3>
-                    <span class="card-arrow">→</span>
-                </div>
-            </a>
-
-            <a class="issue-card" href="artikel-01.html">
-                <div class="image-placeholder">
-                    Eigenes Foto: Gaming
-                </div>
-                <div class="issue-card-copy">
-                    <span class="issue-label">AUSGABE 01</span>
-                    <h3>Gaming in der Bibliothek</h3>
-                    <span class="card-arrow">→</span>
-                </div>
-            </a>
-
-            <a class="issue-card" href="artikel-00.html">
-                <div class="image-placeholder">
-                    Eigenes Foto: Makerspace
-                </div>
-                <div class="issue-card-copy">
-                    <span class="issue-label">AUSGABE 00</span>
-                    <h3>Der Makerspace</h3>
-                    <span class="card-arrow">→</span>
-                </div>
-            </a>
-
+      <!-- Weiterleitung zur externen Website der Stadtbibliothek. -->
+      <section class="more-section" aria-labelledby="more-title">
+        <div>
+          <p class="eyebrow">Weiterführende Informationen</p>
+          <h2 id="more-title">Du willst noch mehr erfahren?</h2>
         </div>
-    </section>
+        <a
+          class="text-link external-link"
+          href="https://stadtbibliothek.ulm.de/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Zur Homepage der Stadtbibliothek Ulm <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
 
-</main>
-
-<footer class="site-footer">
-    <div>
-        <strong>ULM.ENTDECKT</strong>
-        <span>Stadtbibliothek Ulm</span>
-    </div>
-    <a href="homepage.html">Zurück zur Startseite ↑</a>
-</footer>
-
-</body>
+    <!-- Fußbereich mit erneutem Logo und einem Link zurück zum Seitenanfang. -->
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#top" aria-label="ULM.ENTDECKT – zum Seitenanfang">
+        <span class="brand-name">ULM<span class="brand-dot">.</span>ENTDECKT</span>
+        <span class="brand-caption">Mehr als nur Bücher.</span>
+      </a>
+      <p>Entdecke Interessen. Probiere Neues. Finde deinen Platz.</p>
+      <a class="back-to-top" href="#top">Zurück nach oben <span aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
 </html>
