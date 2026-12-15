@@ -1565,17 +1565,17 @@ padding: 0;
       }
     }
 
-    .questboard{
+    .pinboard{
       background-color: #eae2c6;
       border: 3px solid #a6a298;
       border-radius: 6px;
-      flex: 1;
       max-width: 880px;
+      margin: 0 auto;
       min-height: 550px;
       padding: 75px 60px 30px 65px;
       display: flex;
+      justify-content: center;
       flex-direction: column;
-      justify-content: space-between;
     }
 
     .quest-layout {
