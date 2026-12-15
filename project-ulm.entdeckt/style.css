@@ -1483,7 +1483,6 @@ body:has(.article-page) .site-footer a:hover {
 
 /* Stuff Lio added lol*/
 
-
 .questinfo{
 box-sizing: border-box;
 margin: 0;
@@ -1492,12 +1491,6 @@ display: flex;
 align-items: flex-end;
     }
 
-    body {
-      font-family: Aptos, "Segoe UI", sans-serif;
-      background-color: #f4f1ea;
-      color: #000000;
-      min-height: 100vh;
-    }
 
     .top-spacer {
       height: 85px;
@@ -1519,17 +1512,12 @@ align-items: flex-end;
       padding: 0 70px;
     }
 
-    .green-header h1 {
-      font-size: 4.2rem;
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      color: #000000;
-      padding-left: 70px;
-      margin-top: -25px;
+    .info-section {
+      padding: 48px 0 80px;
     }
 
-    .info-section {
-      padding: 105px 0 80px;
+    .info-section .section-pad {
+      padding-top: 48px;
     }
 
     .info-content {
@@ -1561,7 +1549,7 @@ align-items: flex-end;
         margin-top: 0;
       }
       .info-section {
-        padding: 60px 0;
+        padding: 32px 0 60px;
       }
       .info-content p {
         font-size: 1.05rem;
@@ -1637,7 +1625,7 @@ align-items: flex-end;
     .quest-details p {
       font-size: 1.15rem;
       line-height: 1.48;
-      color: #000000;
+      color:var(--ink);
     }
 
     /* Button unten rechts */
@@ -1649,7 +1637,7 @@ align-items: flex-end;
 
     .accept-btn {
       background-color: #dad3bc;
-      color: #000000;
+      color: var(--ink);
       border: none;
       border-radius: 10px;
       padding: 12px 24px;
@@ -1675,10 +1663,6 @@ align-items: flex-end;
       margin-top: auto;
     }
 
-    .bottom-space {
-      height: 90px;
-      background-color: #f4f1ea;
-    }
 
     @media (max-width: 1050px) {
       .main-content {
