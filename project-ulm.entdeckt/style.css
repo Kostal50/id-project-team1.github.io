@@ -1698,3 +1698,117 @@ align-items: flex-end;
       }
       h1 { font-size: 3rem; }
     }
+
+/* FAQ-Seite: am Homepage-Raster ausgerichtet, ohne die Artikel-Infobox zu verändern. */
+.faq-page .info-section {
+  min-height: calc(100vh - 162px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px var(--page-gutter);
+}
+
+.faq-page .section-heading {
+  margin-bottom: 34px;
+}
+
+.faq-page .info-item {
+  display: block;
+  margin: 0;
+  border-top: 1px solid var(--line);
+  font-size: inherit;
+}
+
+.faq-page .info-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-page .info-item summary {
+  min-height: 80px;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 34px;
+  align-items: center;
+  column-gap: 20px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-page .info-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-page .info-item summary:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 3px;
+}
+
+.faq-page .info-item__index {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.faq-page .info-item__question {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.faq-page .info-item__toggle {
+  width: 33px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.faq-page .info-item[open] .info-item__toggle {
+  font-size: 0;
+}
+
+.faq-page .info-item[open] .info-item__toggle::after {
+  content: "×";
+  font-size: 16px;
+}
+
+.faq-page .info-item summary:hover .info-item__toggle {
+  border-color: var(--forest);
+}
+
+.faq-page .info-item > p {
+  max-width: 870px;
+  margin: 0;
+  padding: 0 54px 24px 64px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .faq-page .info-section {
+    min-height: auto;
+    padding: 40px var(--page-gutter);
+  }
+
+  .faq-page .section-heading {
+    margin-bottom: 26px;
+  }
+
+  .faq-page .info-item summary {
+    min-height: 72px;
+    grid-template-columns: 30px minmax(0, 1fr) 34px;
+    column-gap: 12px;
+  }
+
+  .faq-page .info-item__question {
+    font-size: 17px;
+  }
+
+  .faq-page .info-item > p {
+    padding: 0 12px 22px 42px;
+    font-size: 14px;
+  }
+}
