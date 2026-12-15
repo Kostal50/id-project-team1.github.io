@@ -1480,3 +1480,225 @@ body:has(.article-page) .site-footer a:hover {
         flex-direction: column;
     }
 }
+
+/* Stuff Lio added lol*/
+
+.questinfo{
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+    }
+
+    body {
+      font-family: Aptos, "Segoe UI", sans-serif;
+      background-color: #f4f1ea;
+      color: #000000;
+      min-height: 100vh;
+    }
+
+    .top-spacer {
+      height: 85px;
+      background-color: #f4f1ea;
+    }
+
+    .green-header {
+      width: 100%;
+      min-height: 360px;
+      background-color: #16473e;
+      display: flex;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 70px;
+    }
+
+    .green-header h1 {
+      font-size: 4.2rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: #000000;
+      padding-left: 70px;
+      margin-top: -25px;
+    }
+
+    .info-section {
+      padding: 105px 0 80px;
+    }
+
+    .info-content {
+      text-align: right;
+    }
+
+    .info-content h2 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+
+    .info-content p {
+      font-size: 1.2rem;
+      line-height: 1.52;
+      color: #000000;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        padding: 0 28px;
+      }
+      .green-header {
+        min-height: 240px;
+      }
+      .green-header h1 {
+        font-size: 3rem;
+        padding-left: 0;
+        margin-top: 0;
+      }
+      .info-section {
+        padding: 60px 0;
+      }
+      .info-content p {
+        font-size: 1.05rem;
+      }
+    }
+
+    .questboard{
+      background-color: #eae2c6;
+      border: 3px solid #a6a298;
+      border-radius: 6px;
+      flex: 1;
+      max-width: 880px;
+      min-height: 550px;
+      padding: 75px 60px 30px 65px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .quest-layout {
+      display: flex;
+      align-items: flex-start;
+      gap: 55px;
+    }
+
+    /* Zettel links */
+    .note-card {
+      position: relative;
+      width: 225px;
+      height: 295px;
+      flex-shrink: 0;
+      margin-top: 25px;
+    }
+
+    .note-back {
+      position: absolute;
+      inset: 0;
+      background-color: #d6b685;
+      border: 4px solid #e69d45;
+      transform: rotate(-11deg) translate(-6px, 6px);
+    }
+
+    .note-front {
+      position: absolute;
+      inset: 0;
+      background-color: #f9f4ed;
+      border: 4px solid #e69d45;
+      transform: rotate(-8deg);
+    }
+
+    .pin {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 54px;
+      z-index: 10;
+    }
+
+    /* Quest-Text rechts */
+    .quest-details {
+      flex: 1;
+      max-width: 440px;
+    }
+
+    .quest-details h2 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 42px;
+    }
+
+    .quest-details p {
+      font-size: 1.15rem;
+      line-height: 1.48;
+      color: #000000;
+    }
+
+    /* Button unten rechts */
+    .board-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 40px;
+    }
+
+    .accept-btn {
+      background-color: #dad3bc;
+      color: #000000;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-family: inherit;
+      font-size: 1.35rem;
+      font-weight: 400;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .accept-btn:hover {
+      background-color: #cfc6ab;
+    }
+
+    .accept-btn:active {
+      transform: scale(0.98);
+    }
+
+    .green-banner {
+      width: 100%;
+      height: 165px;
+      background-color: #16473e;
+      margin-top: auto;
+    }
+
+    .bottom-space {
+      height: 90px;
+      background-color: #f4f1ea;
+    }
+
+    @media (max-width: 1050px) {
+      .main-content {
+        flex-direction: column;
+        padding: 40px 24px;
+      }
+      .pinboard {
+        width: 100%;
+        padding: 40px 30px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .quest-layout {
+        flex-direction: column;
+        align-items: center;
+      }
+      h1 { font-size: 3rem; }
+    }
+
+
+    
+
+
+
+    
