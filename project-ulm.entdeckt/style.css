@@ -723,3 +723,738 @@ h2 em {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================================
+   NEWSLETTER UND ARTIKEL
+   Verwendet die Farben und Schriftgrößen aus der Homepage.
+   Alle Regeln sind auf Newsletter- und Artikelseiten begrenzt.
+   ========================================================= */
+
+/* Gemeinsamer Header für Newsletter und Artikelseiten */
+
+body:has(.newsletter-hero) .site-header,
+body:has(.article-page) .site-header {
+    min-height: 72px;
+    padding: 14px var(--page-gutter);
+    gap: 30px;
+    background: var(--paper);
+    border-bottom: 0;
+}
+
+body:has(.newsletter-hero) .brand,
+body:has(.article-page) .brand {
+    display: inline-flex;
+    flex-direction: column;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+body:has(.newsletter-hero) .brand strong,
+body:has(.article-page) .brand strong {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.055em;
+}
+
+body:has(.newsletter-hero) .brand span,
+body:has(.article-page) .brand span {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.025em;
+}
+
+body:has(.newsletter-hero) .site-header nav,
+body:has(.article-page) .site-header nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(22px, 3.2vw, 48px);
+}
+
+body:has(.newsletter-hero) .site-header nav a,
+body:has(.article-page) .site-header nav a {
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+body:has(.newsletter-hero) .site-header nav a:hover,
+body:has(.article-page) .site-header nav a:hover {
+    color: var(--forest);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+
+/* NEWSLETTER HERO */
+
+.newsletter-hero {
+    min-height: 360px;
+    padding: 65px var(--page-gutter);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: var(--forest);
+    color: var(--paper);
+}
+
+body:has(.newsletter-hero) .hero-copy {
+    width: 58%;
+    max-width: 700px;
+    position: relative;
+    z-index: 2;
+}
+
+body:has(.newsletter-hero) .eyebrow {
+    margin: 0 0 24px;
+    color: var(--lime);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.newsletter-hero h1 {
+    margin: 0;
+    color: var(--paper);
+    font-family: inherit;
+    font-size: clamp(68px, 8.5vw, 110px);
+    font-weight: 450;
+    letter-spacing: -0.075em;
+    line-height: 0.91;
+}
+
+.newsletter-hero .hero-copy > p:last-child {
+    max-width: 550px;
+    margin: 30px 0 0;
+    color: rgba(243, 240, 231, 0.88);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+
+/* DEKORATIVE FORMEN */
+
+.hero-shapes {
+    position: absolute;
+    top: 0;
+    right: 5%;
+    width: 350px;
+    height: 100%;
+    pointer-events: none;
+}
+
+.shape {
+    position: absolute;
+    display: block;
+    border-radius: 4px;
+}
+
+.shape-one {
+    width: 110px;
+    height: 110px;
+    top: 145px;
+    left: 65px;
+    background: rgba(243, 240, 231, 0.15);
+}
+
+.shape-two {
+    width: 64px;
+    height: 64px;
+    top: 95px;
+    left: 130px;
+    background: var(--lime);
+}
+
+.shape-three {
+    width: 46px;
+    height: 46px;
+    top: 150px;
+    left: 195px;
+    background: var(--lime);
+}
+
+
+/* NEWSLETTER INHALT */
+
+.newsletter-content {
+    width: 90%;
+    max-width: 1090px;
+    margin: 65px auto 85px;
+}
+
+.newsletter-content > h2 {
+    margin: 0 0 25px;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: clamp(34px, 4.2vw, 56px);
+    font-weight: 500;
+    letter-spacing: -0.06em;
+    line-height: 1.1;
+}
+
+.featured-issue {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    overflow: hidden;
+    background: var(--paper-deep);
+    border-radius: 4px;
+    transition: transform 0.2s ease;
+    text-decoration: none;
+}
+
+.featured-issue:hover {
+    transform: translateY(-4px);
+}
+
+.featured-image {
+    min-height: 360px;
+}
+
+.featured-copy {
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.issue-label {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+}
+
+.featured-copy h3 {
+    margin: 0 0 18px;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: clamp(30px, 3.5vw, 46px);
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    line-height: 1.05;
+}
+
+.featured-copy p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.card-arrow {
+    display: block;
+    margin-top: 20px;
+    color: var(--forest);
+    font-size: 26px;
+    font-weight: 800;
+    text-align: right;
+}
+
+.more-heading {
+    margin-top: 70px !important;
+}
+
+.issue-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.issue-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--paper-deep);
+    border-radius: 4px;
+    transition: transform 0.2s ease;
+    text-decoration: none;
+}
+
+.issue-card:hover {
+    transform: translateY(-4px);
+}
+
+.issue-card .image-placeholder {
+    min-height: 220px;
+}
+
+.issue-card-copy {
+    min-height: 170px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.issue-card-copy h3 {
+    margin: 0;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: clamp(21px, 2vw, 27px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+}
+
+.issue-card-copy .card-arrow {
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+
+/* BILD-PLATZHALTER */
+
+.image-placeholder {
+    min-height: 220px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper-deep);
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* ARTIKEL KOPFBEREICH */
+
+.article-page {
+    width: 100%;
+}
+
+.article-hero {
+    padding: 25px var(--page-gutter) 40px;
+    background: var(--forest);
+    color: var(--paper);
+}
+
+.article-back,
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--paper);
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.article-back:hover,
+.back-link:hover {
+    color: var(--lime);
+}
+
+.article-hero-content,
+.article-hero-layout {
+    width: 100%;
+    max-width: 1090px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.article-hero-text,
+.article-hero-copy {
+    padding: 0;
+}
+
+.article-hero-text h1,
+.article-hero-copy h1 {
+    margin: 0 0 18px;
+    color: var(--paper);
+    font-family: inherit;
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 450;
+    letter-spacing: -0.065em;
+    line-height: 0.98;
+}
+
+.article-hero-text h1 em,
+.article-hero-copy h1 em {
+    color: var(--lime);
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.065em;
+}
+
+.article-hero-text p,
+.article-hero-copy p {
+    max-width: 550px;
+    margin: 0;
+    color: rgba(243, 240, 231, 0.88);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* AUSGABENNUMMER */
+
+.article-hero .issue-label {
+    color: var(--lime);
+}
+
+.article-hero-image,
+.hero-image {
+    width: 100%;
+    height: 340px;
+    min-height: 340px;
+    border-radius: 4px;
+}
+
+
+/* ARTIKEL INHALT */
+
+.article-content,
+.article-placeholder-content {
+    width: 90%;
+    max-width: 1090px;
+    margin: 55px auto 80px;
+}
+
+.article-intro {
+    display: grid;
+    grid-template-columns: 1.5fr 0.9fr;
+    align-items: start;
+    gap: 55px;
+    margin-bottom: 60px;
+}
+
+.article-text h2,
+.article-placeholder-content h2,
+.activity-section h2 {
+    margin: 0 0 20px;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: clamp(30px, 3.5vw, 46px);
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    line-height: 1.1;
+}
+
+.article-text p,
+.article-placeholder-content > p {
+    margin: 0 0 25px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* INFOBOX */
+
+.article-info {
+    padding: 28px;
+    border-radius: 4px;
+    background: var(--forest);
+    color: var(--paper);
+}
+
+.article-info h2 {
+    margin: 0 0 22px;
+    color: var(--paper);
+    font-family: inherit;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 17px 0;
+    font-size: 14px;
+}
+
+.info-icon {
+    width: 30px;
+    min-width: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--lime);
+}
+
+.info-icon svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: var(--lime);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* AKTIVITÄTEN */
+
+.activity-section {
+    margin-bottom: 55px;
+}
+
+.activity-section h2 {
+    margin-bottom: 25px;
+}
+
+.activity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.activity-card {
+    min-height: 210px;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: var(--paper-deep);
+    text-align: center;
+}
+
+.activity-icon {
+    width: 75px;
+    height: 75px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.activity-icon svg {
+    width: 65px;
+    height: 65px;
+    fill: none;
+    stroke: var(--forest);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.activity-card h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.activity-card p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ARTIKEL BILDER */
+
+.article-gallery {
+    margin-top: 55px;
+}
+
+.article-gallery .image-placeholder {
+    width: 100%;
+    height: 180px;
+    border-radius: 4px;
+}
+
+.article-content-image {
+    min-height: 280px;
+    margin: 30px 0 55px;
+    border-radius: 4px;
+}
+
+
+/* FOOTER */
+
+body:has(.newsletter-hero) .site-footer,
+body:has(.article-page) .site-footer {
+    min-height: 90px;
+    padding: 20px var(--page-gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 26px;
+    background: var(--paper-deep);
+    color: var(--ink);
+}
+
+body:has(.newsletter-hero) .site-footer strong,
+body:has(.article-page) .site-footer strong {
+    display: block;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.055em;
+}
+
+body:has(.newsletter-hero) .site-footer span,
+body:has(.article-page) .site-footer span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+body:has(.newsletter-hero) .site-footer a,
+body:has(.article-page) .site-footer a {
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+body:has(.newsletter-hero) .site-footer a:hover,
+body:has(.article-page) .site-footer a:hover {
+    color: var(--forest);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    body:has(.newsletter-hero) .site-header,
+    body:has(.article-page) .site-header {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    body:has(.newsletter-hero) .site-header nav,
+    body:has(.article-page) .site-header nav {
+        gap: 22px;
+        flex-wrap: wrap;
+    }
+
+    .newsletter-hero {
+        min-height: 320px;
+    }
+
+    body:has(.newsletter-hero) .hero-copy {
+        width: 65%;
+    }
+
+    .hero-shapes {
+        right: 1%;
+        transform: scale(0.8);
+        transform-origin: right center;
+    }
+
+    .featured-issue {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-image {
+        min-height: 280px;
+    }
+
+    .issue-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .article-hero-content,
+    .article-hero-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .article-hero-image,
+    .hero-image {
+        height: 280px;
+        min-height: 280px;
+    }
+
+    .article-intro {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    body:has(.newsletter-hero) .site-header,
+    body:has(.article-page) .site-header {
+        align-items: flex-start;
+        padding-top: 16px;
+        padding-bottom: 16px;
+    }
+
+    body:has(.newsletter-hero) .site-header nav,
+    body:has(.article-page) .site-header nav {
+        justify-content: flex-end;
+        gap: 8px 16px;
+    }
+
+    body:has(.newsletter-hero) .site-header nav a,
+    body:has(.article-page) .site-header nav a {
+        font-size: 12px;
+    }
+
+    .newsletter-hero {
+        min-height: 300px;
+        padding: 45px var(--page-gutter);
+    }
+
+    body:has(.newsletter-hero) .hero-copy {
+        width: 100%;
+    }
+
+    .newsletter-hero h1 {
+        font-size: clamp(58px, 13vw, 78px);
+    }
+
+    .newsletter-hero .hero-copy > p:last-child {
+        font-size: 16px;
+    }
+
+    .hero-shapes {
+        opacity: 0.25;
+        right: -100px;
+        transform: scale(0.65);
+    }
+
+    .newsletter-content {
+        width: 90%;
+        margin: 45px auto 60px;
+    }
+
+    .featured-copy {
+        padding: 28px;
+    }
+
+    .issue-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .article-hero {
+        padding: 25px var(--page-gutter) 30px;
+    }
+
+    .article-hero-text h1,
+    .article-hero-copy h1 {
+        font-size: clamp(39px, 10vw, 52px);
+    }
+
+    .article-content,
+    .article-placeholder-content {
+        width: 90%;
+        margin-top: 40px;
+    }
+
+    .activity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body:has(.newsletter-hero) .site-footer,
+    body:has(.article-page) .site-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
