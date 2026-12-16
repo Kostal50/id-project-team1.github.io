@@ -1629,6 +1629,8 @@ justify-content: flex-end;
 
     .info-section {
       padding: 48px 0 80px;
+      display: felx;
+      justity-content: flex-end
     }
 
     .info-section .section-pad {
@@ -1642,8 +1644,7 @@ justify-content: flex-end;
     .info-content {
       text-align: right;
       width: min(100%, 700px);
-      margin-left: auto;
-      text-align: right;
+      margin-right: auto;
     }
 
     .info-content h2 {
