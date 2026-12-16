@@ -829,7 +829,7 @@ body:has(.newsletter-hero) .hero-copy {
     z-index: 2;
 }
 
-body:has(.newsletter-hero) .eyebrow {
+body:has(.newsletter-hero) .newsletter-hero .eyebrow {
     margin: 0 0 24px;
     color: var(--lime);
     font-size: 11px;
