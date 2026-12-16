@@ -29,3 +29,30 @@ if (compass instanceof HTMLElement) {
     compass.style.setProperty("--needle-angle", `${nextAngle}deg`);
   });
 }
+
+
+const questChecklist = document.querySelector(".quest-checklist");
+const questProgress = document.querySelector("#quest-progress");
+const questProgressCount = document.querySelector("#quest-progress-count");
+
+if (
+  questChecklist instanceof HTMLElement &&
+  questProgress instanceof HTMLProgressElement &&
+  questProgressCount instanceof HTMLElement
+) {
+  const checkboxes = Array.from(questChecklist.querySelectorAll('input[type="checkbox"]'));
+
+  const updateQuestProgress = () => {
+    const completed = checkboxes.filter(
+      (checkbox) => checkbox instanceof HTMLInputElement && checkbox.checked
+    ).length;
+    questProgress.value = completed;
+    questProgressCount.textContent = `${completed} von ${checkboxes.length} erledigt`;
+  };
+
+  questChecklist.addEventListener("change", (event) => {
+    if (event.target instanceof HTMLInputElement && event.target.type === "checkbox") {
+      updateQuestProgress();
+    }
+  });
+}
