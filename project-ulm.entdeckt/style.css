@@ -1488,7 +1488,7 @@ box-sizing: border-box;
 margin: 0;
 padding: 0;
 display: flex;
-align-items: flex-end;
+justify-content: flex-end;
     }
 
 
@@ -1502,7 +1502,7 @@ align-items: flex-end;
       min-height: 360px;
       background-color: #16473e;
       display: flex;
-      align-items: center;
+      justify-content: center;
     }
 
     .container {
@@ -1533,7 +1533,7 @@ align-items: flex-end;
     .info-content p {
       font-size: 1.2rem;
       line-height: 1.52;
-      color: #000000;
+      color: var(--ink);
     }
 
     @media (max-width: 900px) {
