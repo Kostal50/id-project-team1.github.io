@@ -29,8 +29,7 @@ if (compass instanceof HTMLElement) {
     compass.style.setProperty("--needle-angle", `${nextAngle}deg`);
   });
 }
-
-
+//Quest-Checkliste, sowie die Erfolgsleiste 0-3
 const questChecklist = document.querySelector(".quest-checklist");
 const questProgress = document.querySelector("#quest-progress");
 const questProgressCount = document.querySelector("#quest-progress-count");
