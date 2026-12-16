@@ -1557,9 +1557,8 @@ align-items: flex-end;
     }
 
     .pinboard{
-      background-color: #eae2c6;
-      border: 3px solid #a6a298;
-      border-radius: 6px;
+      background-color: var(--paper-deep);
+      border-radius: 4px;
       max-width: 880px;
       margin: 0 auto;
       min-height: 550px;
@@ -1649,7 +1648,8 @@ align-items: flex-end;
     }
 
     .accept-btn:hover {
-      background-color: #cfc6ab;
+      background-color: var(--forest);
+      color: var(--lime);
     }
 
     .accept-btn:active {
