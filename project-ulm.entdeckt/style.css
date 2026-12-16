@@ -1633,9 +1633,16 @@ justify-content: flex-end;
 
     .info-section .section-pad {
       padding-top: 48px;
+       width: 100%;
+      padding-right: 0;
+      padding-left: 0;
+      padding-top: 48px;
     }
 
     .info-content {
+      text-align: right;
+      width: min(100%, 700px);
+      margin-left: auto;
       text-align: right;
     }
 
