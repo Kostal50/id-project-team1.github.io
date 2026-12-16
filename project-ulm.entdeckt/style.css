@@ -779,8 +779,8 @@ body:has(.article-page) .brand strong {
     letter-spacing: 0.055em;
 }
 
-body:has(.newsletter-hero) .brand span,
-body:has(.article-page) .brand span {
+body:has(.newsletter-hero) .brand-caption,
+body:has(.article-page) .brand-caption {
     color: var(--muted);
     font-size: 11px;
     letter-spacing: 0.025em;
